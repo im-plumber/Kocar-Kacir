@@ -26,9 +26,32 @@ func test_graph_data() -> void:
 	assert_eq(GraphData.get_neighbors("unknown_node").size(), 0, "Unknown node returns empty neighbors")
 
 
+func test_pathfinder_modes() -> void:
+	# Mode 1: Gerbang -> Asrama -> KKP
+	var seq := Pathfinder.compute_route("gerbang_depan_its", PackedStringArray(["asrama_its", "kkp"]), Pathfinder.RouteMode.SEQUENTIAL)
+	assert_true(seq["reachable"], "Sequential route must be reachable")
+	assert_eq(Array(seq["visit_order"]), ["asrama_its", "kkp"], "Sequential preserves user order")
+	assert_true(is_equal_approx(seq["total_distance_km"], 2.95), "Sequential total should be 2.95 km")
+	assert_eq(seq["legs"].size(), 2, "Should have 2 legs")
+
+	# Mode 2: From Gerbang with targets [asrama_its, tower_1, k1_mart] -> nearest is k1_mart (1.0), then tower_1 (0.24), then asrama_its (0.89)
+	var auto := Pathfinder.compute_route("gerbang_depan_its", PackedStringArray(["asrama_its", "tower_1", "k1_mart"]), Pathfinder.RouteMode.NEAREST_NEIGHBOR)
+	assert_eq(Array(auto["visit_order"]), ["k1_mart", "tower_1", "asrama_its"], "Nearest-neighbor order mismatch")
+	assert_true(is_equal_approx(auto["total_distance_km"], 2.13), "Nearest-neighbor total should be 2.13 km")
+
+	# Review Focus: invalid / disconnected / start-duplicate inputs
+	var bad := Pathfinder.shortest_path("gerbang_depan_its", "nonexistent", GraphData.NODES, GraphData.EDGES)
+	assert_true(not bad["reachable"], "Unknown target must return reachable=false")
+	var disconnected := Pathfinder.shortest_path("a", "b", {"a": {}, "b": {}}, [])
+	assert_true(not disconnected["reachable"], "Disconnected graph must return reachable=false")
+	var filtered := Pathfinder.compute_route("manarul", PackedStringArray(["manarul", "kantin_pusat", "kantin_pusat"]), Pathfinder.RouteMode.SEQUENTIAL)
+	assert_eq(Array(filtered["visit_order"]), ["kantin_pusat"], "Start and duplicate destinations must be deduplicated")
+
+
 func _initialize() -> void:
 	var tests := [
 		["test_graph_data", Callable(self, "test_graph_data")],
+		["test_pathfinder_modes", Callable(self, "test_pathfinder_modes")],
 	]
 	for entry in tests:
 		var before := _failures.size()
