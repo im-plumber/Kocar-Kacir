@@ -14,6 +14,10 @@ config/name="Kocar-Kacir game"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+RouteSession="*res://scripts/state/route_session.gd"
+
 [display]
 
 window/stretch/mode="canvas_items"

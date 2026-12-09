@@ -1,6 +1,7 @@
 extends SceneTree
 
 var _failures: Array[String] = []
+var _test_completed := false
 
 
 func assert_true(cond: bool, msg: String) -> void:
@@ -24,6 +25,7 @@ func test_graph_data() -> void:
 	var rev_poly := GraphData.get_edge_polyline_uv("kantin_pusat", "tower_1")
 	assert_true(rev_poly[0].distance_to(GraphData.NODES["kantin_pusat"]["uv"]) < 0.08, "Reversed polyline must start near Kantin Pusat")
 	assert_eq(GraphData.get_neighbors("unknown_node").size(), 0, "Unknown node returns empty neighbors")
+	_test_completed = true
 
 
 func test_pathfinder_modes() -> void:
@@ -46,16 +48,73 @@ func test_pathfinder_modes() -> void:
 	assert_true(not disconnected["reachable"], "Disconnected graph must return reachable=false")
 	var filtered := Pathfinder.compute_route("manarul", PackedStringArray(["manarul", "kantin_pusat", "kantin_pusat"]), Pathfinder.RouteMode.SEQUENTIAL)
 	assert_eq(Array(filtered["visit_order"]), ["kantin_pusat"], "Start and duplicate destinations must be deduplicated")
+	_test_completed = true
+
+
+func test_coord_mapper() -> void:
+	# 1. Rotated 90 deg + non-uniform scale 3D layout
+	var anchors_3d: Dictionary = {}
+	for nid in GraphData.NODES.keys():
+		var uv: Vector2 = GraphData.NODES[nid]["uv"]
+		anchors_3d[nid] = Vector3(-uv.y * 180.0 + 40.0, 0.0, uv.x * 300.0 - 20.0)
+
+	var mapper := CoordMapper.fit_3d_to_2d_transform(anchors_3d)
+	for nid in GraphData.NODES.keys():
+		var expected_uv: Vector2 = GraphData.NODES[nid]["uv"]
+		var mapped_uv := CoordMapper.world_to_minimap_uv(anchors_3d[nid], mapper)
+		assert_true(mapped_uv.distance_to(expected_uv) < 0.005, "Mapped UV mismatch for " + String(nid))
+
+	# Forward direction from manarul -> kantin_pusat in rotated 3D must map to +U (angle ~ 0)
+	var dir_3d: Vector3 = (anchors_3d["kantin_pusat"] - anchors_3d["manarul"]).normalized()
+	var angle := CoordMapper.world_yaw_to_minimap_angle(Vector2(dir_3d.x, dir_3d.z), mapper)
+	assert_true(absf(angle) < 0.05, "Direction manarul -> kantin_pusat should map to angle ~ 0 rad")
+
+	# 2. Waypoints with custom road_anchors and automatic L-bend projection
+	var custom_bend := PackedVector3Array([Vector3(10.0, 0.0, 15.0), Vector3(12.0, 0.0, 25.0)])
+	var road_anchors := {"gerbang_depan_its__manarul": custom_bend}
+	var wps := CoordMapper.build_3d_waypoints(
+		PackedStringArray(["gerbang_depan_its", "manarul", "tower_1"]),
+		anchors_3d,
+		road_anchors
+	)
+	assert_true(wps.size() >= 5, "Waypoints must include custom bends and projected L-bend")
+	assert_true(wps[0].distance_to(anchors_3d["gerbang_depan_its"]) < 0.01, "Starts at Gerbang anchor")
+	assert_true(Array(wps).has(Vector3(10.0, 0.0, 15.0)), "Preserves custom road_anchor")
+
+	# 3. Review Focus: degenerate collinear anchors must not produce NaN
+	var collinear: Dictionary = {}
+	var idx := 0
+	for nid in GraphData.NODES.keys():
+		collinear[nid] = Vector3(float(idx) * 10.0, 0.0, 0.0)
+		idx += 1
+	var deg_mapper := CoordMapper.fit_3d_to_2d_transform(collinear)
+	var deg_uv := CoordMapper.world_to_minimap_uv(Vector3(999.0, 0.0, -50.0), deg_mapper)
+	assert_true(not is_nan(deg_uv.x) and not is_nan(deg_uv.y), "Collinear mapper must not return NaN")
+	assert_true(deg_uv.x >= 0.0 and deg_uv.x <= 1.0 and deg_uv.y >= 0.0 and deg_uv.y <= 1.0, "Minimap UV must clamp to [0,1]")
+
+	# 4. RouteSession sanity
+	var session: Node = root.get_node_or_null("RouteSession")
+	assert_true(session != null, "RouteSession autoload must be registered")
+	if session != null:
+		var res: Dictionary = session.set_route("gerbang_depan_its", PackedStringArray(["k1_mart"]), Pathfinder.RouteMode.SEQUENTIAL)
+		assert_true(res["reachable"] and session.has_valid_route(), "RouteSession must store valid route")
+		session.clear()
+		assert_true(not session.has_valid_route(), "RouteSession.clear resets valid state")
+	_test_completed = true
 
 
 func _initialize() -> void:
 	var tests := [
 		["test_graph_data", Callable(self, "test_graph_data")],
 		["test_pathfinder_modes", Callable(self, "test_pathfinder_modes")],
+		["test_coord_mapper", Callable(self, "test_coord_mapper")],
 	]
 	for entry in tests:
 		var before := _failures.size()
+		_test_completed = false
 		entry[1].call()
+		if not _test_completed:
+			_failures.append(String(entry[0]) + " aborted before completion")
 		if _failures.size() == before:
 			print("PASS: ", entry[0])
 		else:
