@@ -172,6 +172,41 @@ func test_motorbike_physics() -> void:
 	_test_completed = true
 
 
+func test_world_3d_coordination() -> void:
+	var session: Node = root.get_node("RouteSession")
+	session.set_route("gerbang_depan_its", PackedStringArray(["k1_mart", "tower_2"]), Pathfinder.RouteMode.SEQUENTIAL)
+
+	var scene_res: PackedScene = load("res://scenes/world_3d.tscn")
+	assert_true(scene_res != null, "world_3d.tscn must load")
+	var world := scene_res.instantiate()
+	root.add_child(world)
+
+	var anchors := world.get_node("LocationAnchors")
+	for nid in GraphData.NODES.keys():
+		assert_true(anchors.get_node_or_null(String(nid)) is Marker3D, "Missing Marker3D anchor: " + String(nid))
+
+	var start_anchor: Marker3D = anchors.get_node("gerbang_depan_its")
+	var bike: Node3D = world.get_node("Motorbike")
+	assert_true(bike.global_position.distance_to(start_anchor.global_position) < 1.5, "Motorbike must spawn at start anchor")
+
+	var minimap_panel: Control = world.get_node("HUD/MinimapPanel")
+	var minimap: Map2DCanvas = world.get_node("HUD/MinimapPanel/MinimapCanvas")
+	assert_true(minimap_panel.position.x <= 32.0 and minimap_panel.position.y <= 32.0, "Minimap must be in top-left corner")
+	assert_true(not minimap.interactive and minimap.show_player, "Minimap must be non-interactive with player marker")
+	assert_true(bool(minimap.active_route.get("reachable", false)), "Minimap must receive active route")
+
+	assert_eq(world.get_current_target_id(), "k1_mart", "First stop must be k1_mart")
+	assert_true(not world.try_reach_checkpoint("tower_2"), "Out-of-order checkpoint must be ignored")
+	assert_true(world.try_reach_checkpoint("k1_mart"), "Current checkpoint must succeed")
+	assert_eq(world.get_current_target_id(), "tower_2", "Next stop must advance to tower_2")
+	assert_true(world.try_reach_checkpoint("tower_2"), "Final checkpoint must succeed")
+	assert_true(world.get_node("HUD/CompletionPanel").visible, "CompletionPanel must show on route finish")
+
+	world.queue_free()
+	session.clear()
+	_test_completed = true
+
+
 func _process(_delta: float) -> bool:
 	if _ran:
 		return true
@@ -182,6 +217,7 @@ func _process(_delta: float) -> bool:
 		["test_coord_mapper", Callable(self, "test_coord_mapper")],
 		["test_map_selection_state", Callable(self, "test_map_selection_state")],
 		["test_motorbike_physics", Callable(self, "test_motorbike_physics")],
+		["test_world_3d_coordination", Callable(self, "test_world_3d_coordination")],
 	]
 	for entry in tests:
 		var before := _failures.size()
