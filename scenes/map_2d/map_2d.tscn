@@ -1,0 +1,152 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/map_2d/map_2d_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/map_2d/map_canvas.gd" id="2_canvas"]
+
+[node name="Map2D" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ctrl")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.941176, 0.94902, 0.960784, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="RootHBox" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MapPanel" type="PanelContainer" parent="Margin/RootHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.6
+
+[node name="MapCanvas" type="Control" parent="Margin/RootHBox/MapPanel"]
+layout_mode = 2
+script = ExtResource("2_canvas")
+
+[node name="Sidebar" type="PanelContainer" parent="Margin/RootHBox"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+
+[node name="SidebarVBox" type="VBoxContainer" parent="Margin/RootHBox/Sidebar"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="Margin/RootHBox/Sidebar/SidebarVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Kocar-Kacir — Navigasi Peta"
+
+[node name="HintLabel" type="Label" parent="Margin/RootHBox/Sidebar/SidebarVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Klik 1 titik awal, lalu klik satu atau beberapa titik tujuan di peta (klik ulang untuk membatalkan)."
+autowrap_mode = 3
+
+[node name="SelectionCard" type="PanelContainer" parent="Margin/RootHBox/Sidebar/SidebarVBox"]
+layout_mode = 2
+
+[node name="SelectionVBox" type="VBoxContainer" parent="Margin/RootHBox/Sidebar/SidebarVBox/SelectionCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="StartHeader" type="Label" parent="Margin/RootHBox/Sidebar/SidebarVBox/SelectionCard/SelectionVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Titik Awal:"
+
+[node name="StartValue" type="Label" parent="Margin/RootHBox/Sidebar/SidebarVBox/SelectionCard/SelectionVBox"]
+layout_mode = 2
+text = "-"
+autowrap_mode = 3
+
+[node name="DestHeader" type="Label" parent="Margin/RootHBox/Sidebar/SidebarVBox/SelectionCard/SelectionVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Titik Tujuan:"
+
+[node name="DestValue" type="Label" parent="Margin/RootHBox/Sidebar/SidebarVBox/SelectionCard/SelectionVBox"]
+layout_mode = 2
+text = "-"
+autowrap_mode = 3
+
+[node name="ModeLabel" type="Label" parent="Margin/RootHBox/Sidebar/SidebarVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Metode Rute:"
+
+[node name="ModeOption" type="OptionButton" parent="Margin/RootHBox/Sidebar/SidebarVBox"]
+layout_mode = 2
+
+[node name="ActionRow" type="HBoxContainer" parent="Margin/RootHBox/Sidebar/SidebarVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FindRouteBtn" type="Button" parent="Margin/RootHBox/Sidebar/SidebarVBox/ActionRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cari Rute"
+
+[node name="ResetBtn" type="Button" parent="Margin/RootHBox/Sidebar/SidebarVBox/ActionRow"]
+layout_mode = 2
+text = "Reset"
+
+[node name="FeedbackLabel" type="Label" parent="Margin/RootHBox/Sidebar/SidebarVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.862745, 0.14902, 0.14902, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="ResultCard" type="PanelContainer" parent="Margin/RootHBox/Sidebar/SidebarVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ResultVBox" type="VBoxContainer" parent="Margin/RootHBox/Sidebar/SidebarVBox/ResultCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SummaryScroll" type="ScrollContainer" parent="Margin/RootHBox/Sidebar/SidebarVBox/ResultCard/ResultVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SummaryText" type="RichTextLabel" parent="Margin/RootHBox/Sidebar/SidebarVBox/ResultCard/ResultVBox/SummaryScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+fit_content = true
+
+[node name="TotalDistanceLabel" type="Label" parent="Margin/RootHBox/Sidebar/SidebarVBox/ResultCard/ResultVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Total Jarak: -"
+
+[node name="Start3DBtn" type="Button" parent="Margin/RootHBox/Sidebar/SidebarVBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+disabled = true
+text = "Mulai Berkendara (3D)"

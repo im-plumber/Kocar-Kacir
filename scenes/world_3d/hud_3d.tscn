@@ -1,0 +1,150 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world_3d/minimap_hud.gd" id="1_hud"]
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="MinimapFrame" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 264.0
+offset_bottom = 286.0
+
+[node name="MinimapVBox" type="VBoxContainer" parent="MinimapFrame"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MinimapTitle" type="Label" parent="MinimapFrame/MinimapVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "PETA RUTE (MINIMAP)"
+horizontal_alignment = 1
+
+[node name="MinimapViewportContainer" type="SubViewportContainer" parent="MinimapFrame/MinimapVBox"]
+custom_minimum_size = Vector2(236, 236)
+layout_mode = 2
+size_flags_vertical = 3
+stretch = true
+
+[node name="MinimapViewport" type="SubViewport" parent="MinimapFrame/MinimapVBox/MinimapViewportContainer"]
+handle_input_locally = false
+size = Vector2i(236, 236)
+render_target_update_mode = 4
+
+[node name="MinimapCamera" type="Camera3D" parent="MinimapFrame/MinimapVBox/MinimapViewportContainer/MinimapViewport"]
+projection = 1
+current = true
+size = 200.0
+near = 1.0
+far = 300.0
+
+[node name="TopCenterPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_top = 16.0
+offset_right = 210.0
+offset_bottom = 78.0
+grow_horizontal = 2
+
+[node name="ObjectiveVBox" type="VBoxContainer" parent="TopCenterPanel"]
+layout_mode = 2
+alignment = 1
+
+[node name="ObjectiveLabel" type="Label" parent="TopCenterPanel/ObjectiveVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Menuju: -"
+horizontal_alignment = 1
+
+[node name="RouteInfoLabel" type="Label" parent="TopCenterPanel/ObjectiveVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Kontrol Motor: WASD"
+horizontal_alignment = 1
+
+[node name="BackTo2DBtn" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -180.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 52.0
+grow_horizontal = 0
+text = "Kembali ke Peta 2D"
+
+[node name="ControlsHint" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -54.0
+offset_right = 270.0
+offset_bottom = -16.0
+grow_vertical = 0
+
+[node name="ControlsLabel" type="Label" parent="ControlsHint"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "W/S: Gas & Rem  |  A/D: Belok"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CompletionOverlay" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -110.0
+offset_right = 220.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CompletionVBox" type="VBoxContainer" parent="CompletionOverlay"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="CompletionTitle" type="Label" parent="CompletionOverlay/CompletionVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Perjalanan Selesai!"
+horizontal_alignment = 1
+
+[node name="CompletionSummary" type="Label" parent="CompletionOverlay/CompletionVBox"]
+layout_mode = 2
+text = "-"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CompletionButtons" type="HBoxContainer" parent="CompletionOverlay/CompletionVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RetryBtn" type="Button" parent="CompletionOverlay/CompletionVBox/CompletionButtons"]
+layout_mode = 2
+text = "Ulangi Perjalanan"
+
+[node name="FinishBackBtn" type="Button" parent="CompletionOverlay/CompletionVBox/CompletionButtons"]
+layout_mode = 2
+text = "Kembali ke Peta 2D"
