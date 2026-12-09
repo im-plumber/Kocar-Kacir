@@ -2,6 +2,7 @@ extends SceneTree
 
 var _failures: Array[String] = []
 var _test_completed := false
+var _ran := false
 
 
 func assert_true(cond: bool, msg: String) -> void:
@@ -103,11 +104,57 @@ func test_coord_mapper() -> void:
 	_test_completed = true
 
 
-func _initialize() -> void:
+func test_map_selection_state() -> void:
+	var canvas := Map2DCanvas.new()
+	var rounded := canvas.build_rounded_polyline(
+		PackedVector2Array([Vector2(0, 0), Vector2(100, 0), Vector2(100, 100)]),
+		16.0
+	)
+	assert_true(rounded.size() > 3, "Rounded polyline should subdivide L-bend corner")
+	canvas.free()
+
+	var scene_res: PackedScene = load("res://scenes/map_selection_2d.tscn")
+	assert_true(scene_res != null, "map_selection_2d.tscn must load")
+	var ui := scene_res.instantiate()
+	root.add_child(ui)
+
+	var session: Node = root.get_node("RouteSession")
+	ui.set_pick_mode_start()
+	ui._on_map_node_clicked("gerbang_depan_its")
+	ui.set_pick_mode_destination()
+	ui._on_map_node_clicked("gerbang_depan_its")
+	assert_eq(ui.get_selected_destinations().size(), 0, "Start node cannot be added as destination")
+
+	ui._on_map_node_clicked("k1_mart")
+	assert_eq(ui.get_selected_destinations().size(), 1, "Clicking destination adds it")
+	ui._on_map_node_clicked("k1_mart")
+	assert_eq(ui.get_selected_destinations().size(), 0, "Clicking selected destination toggles it off")
+	assert_true(ui.is_start_3d_disabled(), "Start 3D must be disabled with zero destinations")
+
+	ui._on_map_node_clicked("k1_mart")
+	ui._on_map_node_clicked("tower_2")
+	ui.set_route_mode(Pathfinder.RouteMode.SEQUENTIAL)
+	assert_true(not ui.is_start_3d_disabled(), "Start 3D must be enabled with valid route")
+	assert_true(session.has_valid_route(), "Session must hold valid route")
+	assert_true(ui.get_route_summary_text().contains("km") and ui.get_route_summary_text().contains("Total"), "Summary must show km and Total")
+
+	ui.set_route_mode(Pathfinder.RouteMode.NEAREST_NEIGHBOR)
+	assert_eq(int(session.active_route["mode"]), int(Pathfinder.RouteMode.NEAREST_NEIGHBOR), "Mode switch updates RouteSession")
+
+	ui.queue_free()
+	session.clear()
+	_test_completed = true
+
+
+func _process(_delta: float) -> bool:
+	if _ran:
+		return true
+	_ran = true
 	var tests := [
 		["test_graph_data", Callable(self, "test_graph_data")],
 		["test_pathfinder_modes", Callable(self, "test_pathfinder_modes")],
 		["test_coord_mapper", Callable(self, "test_coord_mapper")],
+		["test_map_selection_state", Callable(self, "test_map_selection_state")],
 	]
 	for entry in tests:
 		var before := _failures.size()
@@ -126,3 +173,4 @@ func _initialize() -> void:
 	else:
 		printerr("TESTS FAILED: ", _failures.size(), " assertion(s) failed")
 		quit(1)
+	return true

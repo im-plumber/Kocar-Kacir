@@ -1,0 +1,121 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/scenes/map_selection_2d.gd" id="1_scene"]
+[ext_resource type="Script" path="res://scripts/ui/map_2d_canvas.gd" id="2_canvas"]
+
+[node name="MapSelection2D" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_scene")
+
+[node name="MainLayout" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="MapPanel" type="PanelContainer" parent="MainLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Map2DCanvas" type="Control" parent="MainLayout/MapPanel"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("2_canvas")
+
+[node name="Sidebar" type="PanelContainer" parent="MainLayout"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Margin" type="MarginContainer" parent="MainLayout/Sidebar"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="MainLayout/Sidebar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="MainLayout/Sidebar/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Kocar-Kacir Pathfinding"
+
+[node name="PickHeader" type="Label" parent="MainLayout/Sidebar/Margin/VBox"]
+layout_mode = 2
+text = "1. Pilih Titik di Peta:"
+
+[node name="PickModeRow" type="HBoxContainer" parent="MainLayout/Sidebar/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PickStartButton" type="Button" parent="MainLayout/Sidebar/Margin/VBox/PickModeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_pressed = true
+text = "Titik Awal"
+
+[node name="PickDestButton" type="Button" parent="MainLayout/Sidebar/Margin/VBox/PickModeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "Titik Tujuan"
+
+[node name="SelectionLabel" type="Label" parent="MainLayout/Sidebar/Margin/VBox"]
+layout_mode = 2
+autowrap_mode = 3
+text = "Awal: (belum dipilih)
+Tujuan (0): (belum dipilih)"
+
+[node name="ModeHeader" type="Label" parent="MainLayout/Sidebar/Margin/VBox"]
+layout_mode = 2
+text = "2. Metode Penentuan Rute:"
+
+[node name="ModeSequentialButton" type="Button" parent="MainLayout/Sidebar/Margin/VBox"]
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+text = "1. Sesuai Urutan Pilihan (Maps)"
+
+[node name="ModeAutoButton" type="Button" parent="MainLayout/Sidebar/Margin/VBox"]
+layout_mode = 2
+toggle_mode = true
+text = "2. Otomatis Terdekat (Greedy)"
+
+[node name="RouteScroll" type="ScrollContainer" parent="MainLayout/Sidebar/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RouteSummaryLabel" type="RichTextLabel" parent="MainLayout/Sidebar/Margin/VBox/RouteScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+fit_content = true
+
+[node name="ActionRow" type="HBoxContainer" parent="MainLayout/Sidebar/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ResetButton" type="Button" parent="MainLayout/Sidebar/Margin/VBox/ActionRow"]
+layout_mode = 2
+text = "Reset"
+
+[node name="Start3DButton" type="Button" parent="MainLayout/Sidebar/Margin/VBox/ActionRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "Mulai Berkendara (3D)"
