@@ -1,0 +1,82 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/motorbike_controller.gd" id="1_bike"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(0.75, 1.2, 2.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_chassis"]
+albedo_color = Color(0.86, 0.22, 0.16, 1)
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_chassis"]
+material = SubResource("Mat_chassis")
+size = Vector3(0.45, 0.45, 1.55)
+
+[sub_resource type="StandardMaterial3D" id="Mat_tire"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wheel"]
+material = SubResource("Mat_tire")
+top_radius = 0.34
+bottom_radius = 0.34
+height = 0.22
+
+[sub_resource type="StandardMaterial3D" id="Mat_rider"]
+albedo_color = Color(0.15, 0.35, 0.72, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_rider"]
+material = SubResource("Mat_rider")
+radius = 0.24
+height = 1.05
+
+[sub_resource type="StandardMaterial3D" id="Mat_headlight"]
+albedo_color = Color(1, 0.95, 0.75, 1)
+emission_enabled = true
+emission = Color(1, 0.92, 0.65, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_lamp"]
+material = SubResource("Mat_headlight")
+radius = 0.11
+height = 0.22
+
+[node name="Motorbike" type="CharacterBody3D"]
+floor_max_angle = 0.85
+script = ExtResource("1_bike")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("BoxShape3D_body")
+
+[node name="VisualPivot" type="Node3D" parent="."]
+
+[node name="Chassis" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+mesh = SubResource("BoxMesh_chassis")
+
+[node name="FrontWheel" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0.34, -0.72)
+mesh = SubResource("CylinderMesh_wheel")
+
+[node name="RearWheel" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0.34, 0.72)
+mesh = SubResource("CylinderMesh_wheel")
+
+[node name="Rider" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 1.15, 0.12)
+mesh = SubResource("CapsuleMesh_rider")
+
+[node name="Headlight" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, -0.82)
+mesh = SubResource("SphereMesh_lamp")
+
+[node name="CameraRig" type="SpringArm3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.945519, 0.325568, 0, -0.325568, 0.945519, 0, 2.1, 0)
+spring_length = 6.5
+margin = 0.25
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+current = true
+fov = 68.0

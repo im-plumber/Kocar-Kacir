@@ -146,6 +146,32 @@ func test_map_selection_state() -> void:
 	_test_completed = true
 
 
+func test_motorbike_physics() -> void:
+	var scene_res: PackedScene = load("res://scenes/motorbike.tscn")
+	assert_true(scene_res != null, "motorbike.tscn must load")
+	var bike := scene_res.instantiate()
+	root.add_child(bike)
+
+	bike.apply_drive_input(1.0, 0.0, false, 0.5)
+	var speed_after_accel: float = Vector2(bike.velocity.x, bike.velocity.z).length()
+	assert_true(speed_after_accel > 1.0, "Throttle must accelerate motorbike")
+
+	var yaw_before: float = bike.rotation.y
+	bike.apply_drive_input(0.0, 1.0, false, 0.25)
+	assert_true(absf(bike.rotation.y - yaw_before) > 0.05, "Steering while moving must rotate yaw")
+
+	var speed_before_brake: float = Vector2(bike.velocity.x, bike.velocity.z).length()
+	bike.apply_drive_input(0.0, 0.0, true, 0.2)
+	var speed_after_brake: float = Vector2(bike.velocity.x, bike.velocity.z).length()
+	assert_true(speed_after_brake < speed_before_brake, "Braking must reduce speed")
+
+	var fwd: Vector2 = bike.get_forward_xz()
+	assert_true(is_equal_approx(fwd.length(), 1.0), "get_forward_xz must return unit Vector2")
+
+	bike.queue_free()
+	_test_completed = true
+
+
 func _process(_delta: float) -> bool:
 	if _ran:
 		return true
@@ -155,6 +181,7 @@ func _process(_delta: float) -> bool:
 		["test_pathfinder_modes", Callable(self, "test_pathfinder_modes")],
 		["test_coord_mapper", Callable(self, "test_coord_mapper")],
 		["test_map_selection_state", Callable(self, "test_map_selection_state")],
+		["test_motorbike_physics", Callable(self, "test_motorbike_physics")],
 	]
 	for entry in tests:
 		var before := _failures.size()
