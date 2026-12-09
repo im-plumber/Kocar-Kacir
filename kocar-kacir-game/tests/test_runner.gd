@@ -111,6 +111,10 @@ func test_map_selection_state() -> void:
 		16.0
 	)
 	assert_true(rounded.size() > 3, "Rounded polyline should subdivide L-bend corner")
+	canvas.size = Vector2(280, 208)
+	assert_true(not canvas.should_draw_node_titles(), "Compact minimap must suppress full node titles")
+	canvas.size = Vector2(900, 650)
+	assert_true(canvas.should_draw_node_titles(), "Full 2D map must draw node titles")
 	canvas.free()
 
 	var scene_res: PackedScene = load("res://scenes/map_selection_2d.tscn")
@@ -159,6 +163,7 @@ func test_motorbike_physics() -> void:
 	var yaw_before: float = bike.rotation.y
 	bike.apply_drive_input(0.0, 1.0, false, 0.25)
 	assert_true(absf(bike.rotation.y - yaw_before) > 0.05, "Steering while moving must rotate yaw")
+	assert_true(bike.visual_pivot.rotation.z > 0.0, "Left turn must lean visual pivot left (+Z)")
 
 	var speed_before_brake: float = Vector2(bike.velocity.x, bike.velocity.z).length()
 	bike.apply_drive_input(0.0, 0.0, true, 0.2)
@@ -201,6 +206,7 @@ func test_world_3d_coordination() -> void:
 	assert_eq(world.get_current_target_id(), "tower_2", "Next stop must advance to tower_2")
 	assert_true(world.try_reach_checkpoint("tower_2"), "Final checkpoint must succeed")
 	assert_true(world.get_node("HUD/CompletionPanel").visible, "CompletionPanel must show on route finish")
+	assert_true(world.get_node("HUD/ObjectivePanel/Margin/VBox/ObjectiveLabel").text.contains("tercapai"), "ObjectiveLabel must update on completion")
 
 	world.queue_free()
 	session.clear()

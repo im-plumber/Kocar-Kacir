@@ -39,6 +39,10 @@ func set_player_pose(uv: Vector2, angle_rad: float) -> void:
 	queue_redraw()
 
 
+func should_draw_node_titles() -> bool:
+	return size.x >= 450.0
+
+
 func build_rounded_polyline(pts: PackedVector2Array, corner_radius: float) -> PackedVector2Array:
 	if pts.size() <= 2 or corner_radius <= 0.5:
 		return pts
@@ -93,7 +97,7 @@ func _draw() -> void:
 
 	var line_w := clampf(map_rect.size.x * 0.0032, 1.8, 4.0)
 	var corner_r := clampf(map_rect.size.x * 0.022, 6.0, 26.0)
-	var show_labels := size.x >= 450.0
+	var show_labels := should_draw_node_titles()
 
 	# 1. Draw base road graph matching reference PNG
 	for edge in GraphData.EDGES:
@@ -146,7 +150,7 @@ func _draw() -> void:
 
 		_draw_rounded_box(rect, fill, border, border_w)
 
-		if font != null:
+		if show_labels and font != null:
 			var node_font_size := clampi(int(map_rect.size.x * 0.0115), 7, 13)
 			var title := String(GraphData.NODES[nid]["label"])
 			_draw_centered_multiline(font, rect, title, node_font_size, Color("#111827"))

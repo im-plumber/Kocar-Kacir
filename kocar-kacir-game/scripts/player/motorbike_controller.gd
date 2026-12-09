@@ -40,7 +40,7 @@ func apply_drive_input(throttle: float, steer: float, braking: bool, delta: floa
 		rotate_y(steer * turn_speed * speed_factor * dir_sign * delta)
 
 	if visual_pivot != null:
-		var target_lean := -steer * 0.28 * clampf(absf(_forward_speed) / max_speed, 0.0, 1.0)
+		var target_lean := steer * 0.28 * clampf(absf(_forward_speed) / max_speed, 0.0, 1.0)
 		visual_pivot.rotation.z = lerpf(visual_pivot.rotation.z, target_lean, minf(1.0, delta * 10.0))
 
 	var forward_dir := -transform.basis.z

@@ -117,7 +117,7 @@ func try_reach_checkpoint(node_id: String) -> bool:
 		_show_completion()
 	else:
 		_update_active_beacon()
-		_refresh_objective_hud()
+	_refresh_objective_hud()
 	return true
 
 
