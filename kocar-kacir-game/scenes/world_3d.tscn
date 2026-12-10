@@ -1,8 +1,8 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene format=3 uid="uid://fbo8fogooyne"]
 
-[ext_resource type="Script" path="res://scripts/scenes/world_3d.gd" id="1_world"]
+[ext_resource type="Script" uid="uid://dx0riynkbrjoe" path="res://scripts/scenes/world_3d.gd" id="1_world"]
 [ext_resource type="PackedScene" path="res://scenes/motorbike.tscn" id="2_bike"]
-[ext_resource type="Script" path="res://scripts/ui/map_2d_canvas.gd" id="3_minimap"]
+[ext_resource type="Script" uid="uid://ukwkhrsdkdvy" path="res://scripts/ui/map_2d_canvas.gd" id="3_minimap"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_default"]
 sky_top_color = Color(0.32, 0.56, 0.88, 1)
@@ -31,162 +31,209 @@ size = Vector3(360, 1, 280)
 [sub_resource type="StandardMaterial3D" id="Mat_building"]
 albedo_color = Color(0.84, 0.84, 0.82, 1)
 
+[sub_resource type="BoxMesh" id="BoxMesh_yppe2"]
+material = SubResource("Mat_building")
+size = Vector3(10, 6, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hh1cc"]
+size = Vector3(10, 6, 10)
+
 [sub_resource type="BoxMesh" id="BoxMesh_building"]
 material = SubResource("Mat_building")
 size = Vector3(10, 6, 10)
 
-[node name="World3D" type="Node3D"]
+[node name="World3D" type="Node3D" unique_id=389142569]
 script = ExtResource("1_world")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1365418982]
 environment = SubResource("Env_default")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1577434651]
 transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 45, 0)
 shadow_enabled = true
 
-[node name="EnvironmentDesign" type="Node3D" parent="."]
+[node name="EnvironmentDesign" type="Node3D" parent="." unique_id=1459421507]
 
-[node name="Ground" type="StaticBody3D" parent="EnvironmentDesign"]
+[node name="Ground" type="StaticBody3D" parent="EnvironmentDesign" unique_id=758013311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="EnvironmentDesign/Ground"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnvironmentDesign/Ground" unique_id=2120523247]
 shape = SubResource("BoxShape3D_ground")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="EnvironmentDesign/Ground"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EnvironmentDesign/Ground" unique_id=464275989]
 mesh = SubResource("BoxMesh_ground")
 
-[node name="StarterLandmarks" type="Node3D" parent="EnvironmentDesign"]
+[node name="StarterLandmarks" type="Node3D" parent="EnvironmentDesign" unique_id=1670840900]
 
-[node name="GerbangBox" type="MeshInstance3D" parent="EnvironmentDesign/StarterLandmarks"]
+[node name="GerbangBox" type="MeshInstance3D" parent="EnvironmentDesign/StarterLandmarks" unique_id=1085340506]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -108, 3, -70.464)
-mesh = SubResource("BoxMesh_building")
+mesh = SubResource("BoxMesh_yppe2")
 
-[node name="GerbangLabel" type="Label3D" parent="EnvironmentDesign/StarterLandmarks/GerbangBox"]
+[node name="GerbangLabel" type="Label3D" parent="EnvironmentDesign/StarterLandmarks/GerbangBox" unique_id=102228632]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 0)
 billboard = 1
 text = "Gerbang depan ITS"
 font_size = 72
 
-[node name="ManarulBox" type="MeshInstance3D" parent="EnvironmentDesign/StarterLandmarks"]
+[node name="StaticBody3D" type="StaticBody3D" parent="EnvironmentDesign/StarterLandmarks/GerbangBox" unique_id=2039809848]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnvironmentDesign/StarterLandmarks/GerbangBox/StaticBody3D" unique_id=2100589254]
+shape = SubResource("BoxShape3D_hh1cc")
+
+[node name="ManarulBox" type="MeshInstance3D" parent="EnvironmentDesign/StarterLandmarks" unique_id=1481863621]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.52, 3, -69)
 mesh = SubResource("BoxMesh_building")
 
-[node name="ManarulLabel" type="Label3D" parent="EnvironmentDesign/StarterLandmarks/ManarulBox"]
+[node name="ManarulLabel" type="Label3D" parent="EnvironmentDesign/StarterLandmarks/ManarulBox" unique_id=827799453]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 0)
 billboard = 1
 text = "Manarul"
 font_size = 72
 
-[node name="KantinBox" type="MeshInstance3D" parent="EnvironmentDesign/StarterLandmarks"]
+[node name="StaticBody3D" type="StaticBody3D" parent="EnvironmentDesign/StarterLandmarks/ManarulBox" unique_id=31325033]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnvironmentDesign/StarterLandmarks/ManarulBox/StaticBody3D" unique_id=998760270]
+shape = SubResource("BoxShape3D_hh1cc")
+
+[node name="KantinBox" type="MeshInstance3D" parent="EnvironmentDesign/StarterLandmarks" unique_id=1333439210]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 3, -57.6)
 mesh = SubResource("BoxMesh_building")
 
-[node name="KantinLabel" type="Label3D" parent="EnvironmentDesign/StarterLandmarks/KantinBox"]
+[node name="KantinLabel" type="Label3D" parent="EnvironmentDesign/StarterLandmarks/KantinBox" unique_id=773170780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 0)
 billboard = 1
 text = "Kantin Pusat"
 font_size = 72
 
-[node name="AsramaBox" type="MeshInstance3D" parent="EnvironmentDesign/StarterLandmarks"]
+[node name="StaticBody3D" type="StaticBody3D" parent="EnvironmentDesign/StarterLandmarks/KantinBox" unique_id=741489194]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnvironmentDesign/StarterLandmarks/KantinBox/StaticBody3D" unique_id=238991147]
+shape = SubResource("BoxShape3D_hh1cc")
+
+[node name="AsramaBox" type="MeshInstance3D" parent="EnvironmentDesign/StarterLandmarks" unique_id=351327190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -108, 3, 70.272)
 mesh = SubResource("BoxMesh_building")
 
-[node name="AsramaLabel" type="Label3D" parent="EnvironmentDesign/StarterLandmarks/AsramaBox"]
+[node name="AsramaLabel" type="Label3D" parent="EnvironmentDesign/StarterLandmarks/AsramaBox" unique_id=801397543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 0)
 billboard = 1
 text = "Asrama ITS"
 font_size = 72
 
-[node name="K1MartBox" type="MeshInstance3D" parent="EnvironmentDesign/StarterLandmarks"]
+[node name="StaticBody3D" type="StaticBody3D" parent="EnvironmentDesign/StarterLandmarks/AsramaBox" unique_id=863822200]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnvironmentDesign/StarterLandmarks/AsramaBox/StaticBody3D" unique_id=756695341]
+shape = SubResource("BoxShape3D_hh1cc")
+
+[node name="K1MartBox" type="MeshInstance3D" parent="EnvironmentDesign/StarterLandmarks" unique_id=1187351090]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.34, 3, 42)
 mesh = SubResource("BoxMesh_building")
 
-[node name="K1MartLabel" type="Label3D" parent="EnvironmentDesign/StarterLandmarks/K1MartBox"]
+[node name="K1MartLabel" type="Label3D" parent="EnvironmentDesign/StarterLandmarks/K1MartBox" unique_id=2076232859]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 0)
 billboard = 1
 text = "K1 Mart"
 font_size = 72
 
-[node name="Tower1Box" type="MeshInstance3D" parent="EnvironmentDesign/StarterLandmarks"]
+[node name="StaticBody3D" type="StaticBody3D" parent="EnvironmentDesign/StarterLandmarks/K1MartBox" unique_id=1516219250]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnvironmentDesign/StarterLandmarks/K1MartBox/StaticBody3D" unique_id=584427516]
+shape = SubResource("BoxShape3D_hh1cc")
+
+[node name="Tower1Box" type="MeshInstance3D" parent="EnvironmentDesign/StarterLandmarks" unique_id=1524858693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.64, 3, -13)
 mesh = SubResource("BoxMesh_building")
 
-[node name="Tower1Label" type="Label3D" parent="EnvironmentDesign/StarterLandmarks/Tower1Box"]
+[node name="Tower1Label" type="Label3D" parent="EnvironmentDesign/StarterLandmarks/Tower1Box" unique_id=840716532]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 0)
 billboard = 1
 text = "Tower 1"
 font_size = 72
 
-[node name="Tower2Box" type="MeshInstance3D" parent="EnvironmentDesign/StarterLandmarks"]
+[node name="StaticBody3D" type="StaticBody3D" parent="EnvironmentDesign/StarterLandmarks/Tower1Box" unique_id=668778671]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnvironmentDesign/StarterLandmarks/Tower1Box/StaticBody3D" unique_id=492882297]
+shape = SubResource("BoxShape3D_hh1cc")
+
+[node name="Tower2Box" type="MeshInstance3D" parent="EnvironmentDesign/StarterLandmarks" unique_id=278786120]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 3, -1.728)
 mesh = SubResource("BoxMesh_building")
 
-[node name="Tower2Label" type="Label3D" parent="EnvironmentDesign/StarterLandmarks/Tower2Box"]
+[node name="Tower2Label" type="Label3D" parent="EnvironmentDesign/StarterLandmarks/Tower2Box" unique_id=1743612773]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 0)
 billboard = 1
 text = "Tower 2"
 font_size = 72
 
-[node name="KKPBox" type="MeshInstance3D" parent="EnvironmentDesign/StarterLandmarks"]
+[node name="StaticBody3D" type="StaticBody3D" parent="EnvironmentDesign/StarterLandmarks/Tower2Box" unique_id=1980967100]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnvironmentDesign/StarterLandmarks/Tower2Box/StaticBody3D" unique_id=1867543681]
+shape = SubResource("BoxShape3D_hh1cc")
+
+[node name="KKPBox" type="MeshInstance3D" parent="EnvironmentDesign/StarterLandmarks" unique_id=1169067106]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 3, 60.096)
 mesh = SubResource("BoxMesh_building")
 
-[node name="KKPLabel" type="Label3D" parent="EnvironmentDesign/StarterLandmarks/KKPBox"]
+[node name="KKPLabel" type="Label3D" parent="EnvironmentDesign/StarterLandmarks/KKPBox" unique_id=1535937510]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 0)
 billboard = 1
 text = "KKP"
 font_size = 72
 
-[node name="LocationAnchors" type="Node3D" parent="."]
+[node name="StaticBody3D" type="StaticBody3D" parent="EnvironmentDesign/StarterLandmarks/KKPBox" unique_id=1336253658]
 
-[node name="gerbang_depan_its" type="Marker3D" parent="LocationAnchors"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnvironmentDesign/StarterLandmarks/KKPBox/StaticBody3D" unique_id=218906355]
+shape = SubResource("BoxShape3D_hh1cc")
+
+[node name="LocationAnchors" type="Node3D" parent="." unique_id=1706596932]
+
+[node name="gerbang_depan_its" type="Marker3D" parent="LocationAnchors" unique_id=1357717395]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.68, 0, -70.464)
 
-[node name="manarul" type="Marker3D" parent="LocationAnchors"]
+[node name="manarul" type="Marker3D" parent="LocationAnchors" unique_id=419937936]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.52, 0, -57.6)
 
-[node name="kantin_pusat" type="Marker3D" parent="LocationAnchors"]
+[node name="kantin_pusat" type="Marker3D" parent="LocationAnchors" unique_id=266710009]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 91.52, 0, -57.6)
 
-[node name="asrama_its" type="Marker3D" parent="LocationAnchors"]
+[node name="asrama_its" type="Marker3D" parent="LocationAnchors" unique_id=569604594]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.68, 0, 70.272)
 
-[node name="k1_mart" type="Marker3D" parent="LocationAnchors"]
+[node name="k1_mart" type="Marker3D" parent="LocationAnchors" unique_id=1535072738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.34, 0, 30.336)
 
-[node name="tower_1" type="Marker3D" parent="LocationAnchors"]
+[node name="tower_1" type="Marker3D" parent="LocationAnchors" unique_id=330263765]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.64, 0, -1.728)
 
-[node name="tower_2" type="Marker3D" parent="LocationAnchors"]
+[node name="tower_2" type="Marker3D" parent="LocationAnchors" unique_id=345061145]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 91.52, 0, -1.728)
 
-[node name="kkp" type="Marker3D" parent="LocationAnchors"]
+[node name="kkp" type="Marker3D" parent="LocationAnchors" unique_id=103362208]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 91.52, 0, 60.096)
 
-[node name="RoadAnchors" type="Node3D" parent="."]
+[node name="RoadAnchors" type="Node3D" parent="." unique_id=23071371]
 
-[node name="RouteVisuals3D" type="Node3D" parent="."]
+[node name="RouteVisuals3D" type="Node3D" parent="." unique_id=853675937]
 
-[node name="Checkpoints" type="Node3D" parent="."]
+[node name="Checkpoints" type="Node3D" parent="." unique_id=1749617696]
 
-[node name="Motorbike" parent="." instance=ExtResource("2_bike")]
+[node name="Motorbike" parent="." unique_id=537618716 instance=ExtResource("2_bike")]
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1998642138]
 
-[node name="MinimapPanel" type="PanelContainer" parent="HUD"]
+[node name="MinimapPanel" type="PanelContainer" parent="HUD" unique_id=443233735]
 offset_left = 16.0
 offset_top = 16.0
 offset_right = 296.0
 offset_bottom = 224.0
 
-[node name="MinimapCanvas" type="Control" parent="HUD/MinimapPanel"]
+[node name="MinimapCanvas" type="Control" parent="HUD/MinimapPanel" unique_id=113832407]
 layout_mode = 2
 script = ExtResource("3_minimap")
 interactive = false
 show_player = true
 
-[node name="ObjectivePanel" type="PanelContainer" parent="HUD"]
+[node name="ObjectivePanel" type="PanelContainer" parent="HUD" unique_id=824438547]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -196,27 +243,27 @@ offset_right = -16.0
 offset_bottom = 148.0
 grow_horizontal = 0
 
-[node name="Margin" type="MarginContainer" parent="HUD/ObjectivePanel"]
+[node name="Margin" type="MarginContainer" parent="HUD/ObjectivePanel" unique_id=590257229]
 layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 10
 
-[node name="VBox" type="VBoxContainer" parent="HUD/ObjectivePanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="HUD/ObjectivePanel/Margin" unique_id=943366258]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="ObjectiveLabel" type="Label" parent="HUD/ObjectivePanel/Margin/VBox"]
+[node name="ObjectiveLabel" type="Label" parent="HUD/ObjectivePanel/Margin/VBox" unique_id=1833303928]
 layout_mode = 2
-autowrap_mode = 3
 text = "Tujuan: -"
+autowrap_mode = 3
 
-[node name="BackToMapButton" type="Button" parent="HUD/ObjectivePanel/Margin/VBox"]
+[node name="BackToMapButton" type="Button" parent="HUD/ObjectivePanel/Margin/VBox" unique_id=95532129]
 layout_mode = 2
 text = "Kembali ke Peta 2D"
 
-[node name="CompletionPanel" type="PanelContainer" parent="HUD"]
+[node name="CompletionPanel" type="PanelContainer" parent="HUD" unique_id=1264985369]
 visible = false
 anchors_preset = 8
 anchor_left = 0.5
@@ -230,23 +277,23 @@ offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Margin" type="MarginContainer" parent="HUD/CompletionPanel"]
+[node name="Margin" type="MarginContainer" parent="HUD/CompletionPanel" unique_id=1815096475]
 layout_mode = 2
 theme_override_constants/margin_left = 18
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 18
 theme_override_constants/margin_bottom = 16
 
-[node name="VBox" type="VBoxContainer" parent="HUD/CompletionPanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="HUD/CompletionPanel/Margin" unique_id=972835071]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="CompletionLabel" type="Label" parent="HUD/CompletionPanel/Margin/VBox"]
+[node name="CompletionLabel" type="Label" parent="HUD/CompletionPanel/Margin/VBox" unique_id=2072394780]
 layout_mode = 2
-autowrap_mode = 3
-horizontal_alignment = 1
 text = "Perjalanan Selesai!"
+horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="NewRouteButton" type="Button" parent="HUD/CompletionPanel/Margin/VBox"]
+[node name="NewRouteButton" type="Button" parent="HUD/CompletionPanel/Margin/VBox" unique_id=1487020699]
 layout_mode = 2
 text = "Pilih Rute Baru"
